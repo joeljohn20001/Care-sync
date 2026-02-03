@@ -35,7 +35,7 @@ class FoodScanBloc extends Bloc<FoodScanEvent, FoodScanState> {
       List<String> healthConditionNames =
           data.map((map) => HealthCondition.fromMap(map).name).toList();
       GeminiService geminiService =
-          GeminiService(apiKey: "AIzaSyBeuP7bn8SoTGxsJykMWm-qZiC0hxq5UkY");
+          GeminiService(apiKey: "Enter ur Api  Key Here");
       Uint8List imageBytes = (await geminiService
           .convertImageToUint8List(Image.file(File(state.selectedImagePath!))));
       FoodScanOutput? foodScanOutput = await geminiService.sendPromptWithJson(
